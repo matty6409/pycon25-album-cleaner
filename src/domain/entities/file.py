@@ -1,28 +1,25 @@
 """
 Core domain entity representing a file in the system.
 """
-from dataclasses import dataclass
-from typing import Optional
+
 import os
+from dataclasses import dataclass
 
 
 @dataclass
-class File:
+class FileType:
     """Represents a file in the system with its core properties."""
+
     path: str
     name: str
     extension: str
-    
+
     @classmethod
-    def from_path(cls, file_path: str) -> "File":
-        """Create a File instance from a file path."""
+    def from_path(cls, file_path: str) -> "FileType":
+        """Create a FileType instance from a file path."""
         name, ext = os.path.splitext(os.path.basename(file_path))
-        return cls(
-            path=file_path,
-            name=name,
-            extension=ext
-        )
-    
+        return cls(path=file_path, name=name, extension=ext)
+
     def __post_init__(self):
         """Validate file data after initialization."""
         if not self.path:

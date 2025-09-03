@@ -1,24 +1,27 @@
 """
 Data Transfer Objects (DTOs) for application layer use cases.
 """
+
 from dataclasses import dataclass
 from typing import Optional
+
 from domain.values_objects.language import Language
 
 
 @dataclass
 class ProcessingOptions:
     """Options for album processing use case."""
+
     base_path: str
     language: Language = Language.ENGLISH
     output_mode: str = "copy"  # "copy" or "in_place"
     max_retries: int = 2  # Reduced from 3 since we're more flexible now
     max_business_retries: int = 2  # Reduced from 3 for business logic retries
-    max_search_retries: int = 3   # Reduced from 5 for Spotify search attempts
+    max_search_retries: int = 3  # Reduced from 5 for Spotify search attempts
     enable_qa_review: bool = True  # Enable LLM quality assurance
     qa_confidence_threshold: float = 0.6  # Lowered from 0.7 for more flexibility
     pure_translation: bool = False  # Whether to use pure translation mode (OpenCC only)
-    
+
     def __post_init__(self):
         """Validate processing options."""
         if not self.base_path:
@@ -38,6 +41,7 @@ class ProcessingOptions:
 @dataclass
 class ProcessingResult:
     """Result object for album processing use case."""
+
     album_path: str
     success: bool
     error_message: Optional[str] = None

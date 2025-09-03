@@ -1,0 +1,37 @@
+{
+    "editor.defaultFormatter": "hashicorp.terraform",
+    "editor.formatOnSave": true,
+    "workbench.colorCustomizations": {
+        "activityBar.activeBackground": "#f3a807",
+        "activityBar.background": "#fcdb93",
+        "activityBar.foreground": "#15202b",
+        "activityBar.inactiveForeground": "#15202b99",
+        "activityBarBadge.background": "#fa45d4",
+        "activityBarBadge.foreground": "#15202b",
+        "commandCenter.border": "#15202b99",
+        "sash.hoverBorder": "#fcdb93",
+        "statusBar.background": "#f3a807",
+        "statusBar.foreground": "#15202b",
+        "statusBarItem.hoverBackground": "#f3a807",
+        "statusBarItem.remoteBackground": "#fcdb93",
+        "statusBarItem.remoteForeground": "#15202b",
+        "titleBar.activeBackground": "#f3a807",
+        "titleBar.activeForeground": "#15202b",
+        "titleBar.inactiveBackground": "#f3a807",
+        "titleBar.inactiveForeground": "#15202b99"
+    },
+    "peacock.remoteColor": "#61dafb",
+    "python.formatting.provider": "black",
+    "python.formatting.blackArgs": [
+        "--line-length",
+        "88"
+    ],
+    "python.sortImports.args": [
+        "--profile",
+        "black"
+    ],
+    "python.defaultInterpreterPath": "${workspaceFolder}/src",
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "explicit"
+    }
+}

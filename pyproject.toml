@@ -1,8 +1,22 @@
+[tool.isort]
+profile = "black"
+line_length = 88
+known_domain = ["src.domain"]
+known_application = ["src.application"]
+known_infrastructure = ["src.infrastructure"]
+known_presentation = ["src.presentation"]
+sections = ["FUTURE", "STDLIB", "THIRDPARTY", "DOMAIN", "APPLICATION", "INFRASTRUCTURE", "PRESENTATION", "FIRSTPARTY", "LOCALFOLDER"]
+import_heading_domain = "Domain"
+import_heading_application = "Application"
+import_heading_infrastructure = "Infrastructure"
+import_heading_presentation = "Presentation"
+order_by_type = false
+
 [tool.poetry]
 name = "album-cleaner"
 version = "0.1.0"
 description = "Clean and align music file names in album directories using LLMs"
-authors = ["febmatt008 <febmatt008@gmail.com>"]
+authors = ["m4tt.y <m4tt.y@outlook.com>"]
 readme = "README.md"
 packages = [{include = "src"}]
 
