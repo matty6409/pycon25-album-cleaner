@@ -33,28 +33,32 @@ quality_review:
       "confidence_score": 0.0-1.0,
       "language_compliance": boolean,
       "track_number_compliance": boolean,
+      "wrong_list": boolean,
+      "mis_cleaned": boolean,
       "llm_fallback_suggestion": "suggestion for pure LLM approach if all else fails"
     }
+    
+    Return ONLY the JSON object. Do not include any explanatory text, markdown formatting, or code blocks.
 
   user: |
     REVIEW REQUEST:
-    Artist: {{ artist_name }}
-    Album: {{ album_name }}
-    Target Language: {{ target_language }}
+    Artist: {{ artist }}
+    Album: {{ cleaned_name }}
+    Target Language: {{ language.value }}
     
     ORIGINAL FILES:
-    {% for file in local_files %}
+    {% for file in original_tracks.values() | map(attribute='file.full_name') | list %}
     - {{ file }}
     {% endfor %}
     
     PROPOSED MAPPING:
-    {% for old_file, new_file in proposed_mapping.items() %}
-    {{ old_file }} → {{ new_file }}
+    {% for track_num, track in cleaned_tracks.items() %}
+    {{ original_tracks[track_num].file.full_name }} → {{ track.title }}
     {% endfor %}
     
     {% if official_tracks %}
     OFFICIAL TRACK NAMES FOR REFERENCE ONLY:
-    {% for track in official_tracks %}
+    {% for track in official_tracks.values() | list %}
     {{ "%02d"|format(loop.index) }}. {{ track }}
     {% endfor %}
     
@@ -80,12 +84,12 @@ search_alternatives:
 
   user: |
     SEARCH ALTERNATIVES REQUEST:
-    Artist: {{ artist_name }}
-    Album: {{ album_name }}
-    Target Language: {{ target_language }}
+    Artist: {{ artist }}
+    Album: {{ cleaned_name }}
+    Target Language: {{ language.value }}
     
     FAILED SEARCHES:
-    {% for search in failed_searches %}
+    {% for search in query_terms %}
     - {{ search }}
     {% endfor %}
     

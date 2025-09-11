@@ -1,103 +1,55 @@
 # Album Cleaner
 
-A CLI tool that intelligently cleans and standardizes music file names in album directories using LLMs (via Perplexity and DeepSeek). The tool accepts albums in various directory formats and outputs them in the standardized `[Artist] Album Name` format, using Spotify API for official album/track information and AI for intelligent file mapping.
+Intelligent music file organizer using LLMs and Spotify API with clean architecture and agentic quality assurance.
 
-## Features
+## 🏗️ Architecture
 
-- **Clean Architecture**:
-  - Strict separation of domain, application, and infrastructure layers
-  - Domain-driven design with rich entities and value objects
-  - Dependency inversion through interfaces
-  - Clear boundaries between technical and business concerns
+**Clean Architecture** implementation:
+- **Domain Layer**: Rich entities with business rules
+- **Application Layer**: Use cases with dependency inversion
+- **Infrastructure Layer**: External service implementations
+- **Presentation Layer**: CLI with dependency injection
 
-- **Service Abstractions**:
-  - Plugin architecture with swappable implementations
-  - Abstract interfaces for all external services
-  - Factory pattern for dependency injection
-  - Easy to add new LLM providers or music services
+**Key Design Patterns**:
+- **LangGraph Workflow**: Conditional branching for RAG vs Naive cleaning
+- **Agentic QA**: LLM-powered feedback loops with retry logic
+- **Plugin Architecture**: Swappable LLM providers (OpenRouter, Perplexity, DeepSeek)
+- **Repository Pattern**: Abstracted file operations and API integrations
 
-- **Core Features**:
-  - Spotify integration with enhanced search capabilities
-  - Multiple LLM providers (Perplexity, DeepSeek) for intelligent mapping
-  - **LLM-powered Quality Assurance**: Built-in QA reviewer validates results against business rules
-  - **Intelligent Retry Logic**: Business logic retries with QA-suggested search alternatives
-  - **Agentic Search Enhancement**: QA service suggests alternative search terms when Spotify searches fail
-  - English and Traditional Chinese language support with enforced consistency
-  - **Automatic Chinese Character Conversion**: Simplified Chinese automatically converted to Traditional Chinese
-  - File operations with copy or in-place modes
-  - Modern CLI with comprehensive retry and QA configuration options
-  - Robust error handling with multiple fallback strategies
-  - Streamlined logging with detailed progress tracking
+## 🛠️ Tech Stack
 
-## Architecture
+- **Python 3.12+** • **LangChain** • **LangGraph** • **Pydantic**
+- **Spotipy** • **OpenCC** • **Poetry**
 
-The project follows clean architecture principles with clear separation of concerns:
+## 🚀 Technical Skills
 
-```
-src/
-├── application/           # Application Layer (Business Logic)
-│   ├── dtos/            # Data Transfer Objects
-│   │   └── processing.py # Processing options and results
-│   ├── interfaces/       # Abstract service interfaces
-│   │   ├── repositories/ # Repository interfaces for file operations
-│   │   └── services/    # Service interfaces (LLM, music, prompts)
-│   ├── services/        # Application services
-│   │   └── cleaner_service.py # Main cleaning orchestration
-│   └── use_cases/       # Use case orchestrators
-│       └── album_cleaner_use_case.py
-├── domain/              # Domain Layer (Core Business Rules)
-│   ├── entities/       # Domain Entities
-│   │   ├── album.py   # Album entity
-│   │   ├── file.py    # File entity
-│   │   └── track.py   # Track entity
-│   └── values_objects/ # Value Objects (corrected)
-│       └── language.py # Language enumeration
-├── infrastructure/      # Infrastructure Layer (External Concerns)
-│   ├── config/         # Configuration and settings
-│   │   └── settings.py # Environment and app settings
-│   ├── factories/      # Service factories for DI
-│   │   └── service_factory.py # Main factory for dependency injection
-│   ├── logging/        # Logging utilities
-│   │   └── logger.py   # Centralized logging configuration
-│   ├── repositories/   # Repository implementations
-│   │   └── file_repository.py # Audio file operations with validation
-│   ├── services/       # External service implementations
-│   │   ├── llm_services/     # LLM providers (Perplexity, DeepSeek)
-│   │   ├── music_services/   # Music services (Spotify)
-│   │   ├── prompt_loaders/   # Prompt loading (YAML)
-│   │   └── quality_assurance/ # QA service implementations
-│   └── utils/          # Utility functions
-│       └── file_utils.py # File system utilities
-├── presentation/        # Presentation Layer (UI)
-│   └── app.py          # Command-line interface
-├── prompts/            # YAML prompt templates
-└── tests/              # Test suite
-    ├── integration/   # Integration tests (end-to-end, fallback tests)
-    ├── test_data/    # Sample albums for testing
-    └── unit/         # Unit tests
+- **LLM Integration**: Multi-provider support with structured outputs
+- **API Orchestration**: Spotify Web API with intelligent search enhancement
+- **Workflow Automation**: LangGraph for complex state management
+- **Quality Assurance**: AI-powered validation with confidence scoring
+- **Multi-language Support**: English/Traditional Chinese with auto-conversion
+- **Clean Code**: SOLID principles, dependency injection, type safety, clean architecture
 
-docs/
-└── examples/        # Jupyter notebooks with usage examples
+
+## 📋 Quick Start
+
+```bash
+poetry install
+export OPENROUTER_API_KEY="your_key"
+python -m src.presentation.app --base_path /path/to/albums
 ```
 
-## Setup
+## 🎯 Example
 
-1. Clone the repo
-2. Install dependencies:
-   ```sh
-   poetry install
-   ```
-3. Set your API keys in a `.env` file:
-   ```env
-   PERPLEXITY_API_KEY=your-perplexity-key
-   OPENROUTER_API_KEY=your-openrouter-key
-   SPOTIFY_CLIENT_ID=your-spotify-client-id
-   SPOTIFY_CLIENT_SECRET=your-spotify-client-secret
-   ```
+```
+Input:  Jay Chou - Fantasy Plus/
+        ├── 01 愛在西元前.mp3
 
-## Usage
+Output: [Jay Chou] Fantasy Plus/
+         ├── 01 愛在西元前.mp3
+```
 
-The Album Cleaner accepts music directories in various naming formats and standardizes them to `[Artist] Album Name` format.
+Showcases advanced software engineering with AI integration and production-ready architecture.
 
 ### Supported Input Directory Formats:
 - `Artist - Album` (most common)

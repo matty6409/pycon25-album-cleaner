@@ -23,7 +23,7 @@ system: |
   - Include at least one broad search (album name only) as fallback
   
   **Output Format:**
-  Return a JSON array of search queries with Spotify query syntax:
+  Return ONLY a JSON array of search queries with Spotify query syntax. Do not include any explanatory text, markdown formatting, or code blocks:
   [
     "artist:\"SIMPLIFIED_ARTIST_NAME\" album:\"SIMPLIFIED_ALBUM_NAME\"",
     "artist:\"ALTERNATIVE_ARTIST_NAME\" album:\"ALTERNATIVE_ALBUM_NAME\"",
@@ -35,18 +35,22 @@ user: |
   Generate optimized search terms for finding this album on Spotify:
   
   **Original Info:**
-  - Artist: {{ artist_name }}
-  - Album: {{ album_name }}
-  - Language: {{ language }}
+  - Artist: {{ artist }}
+  - Album: {{ original_name }}
+  - Language: {{ language.value }}
   
-  {% if local_files %}
+  {% if original_tracks %}
   **Local Files for Context (may contain artist clues):**
-  {% for file in local_files[:10] %}
+  {% for file in original_tracks.values() | map(attribute='file.full_name') | list %}
   - {{ file }}
   {% endfor %}
-  {% if local_files|length > 10 %}
-  ... ({{ local_files|length - 10 }} more files)
   {% endif %}
+  
+  {% if qc_comments %}
+  **Previous Quality Check Comments (for improvement):**
+  {% for comment in qc_comments %}
+  - {{ comment }}
+  {% endfor %}
   {% endif %}
   
   **Smart Analysis:**
