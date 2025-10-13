@@ -1,4 +1,8 @@
+
 # Album Cleaner
+
+This project was presented at PyCon2025 [slides] (https://docs.google.com/presentation/d/1QdTcPsQ1tEWBcStgiwOtDJu1KcjBHbNaK8gFhCtGhOk/edit?usp=sharing)!
+
 
 Intelligent music file organizer using LLMs and Spotify API with clean architecture and agentic quality assurance.
 
