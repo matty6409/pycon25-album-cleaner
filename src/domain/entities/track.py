@@ -16,6 +16,8 @@ class Track:
     track_number: Optional[int] = None
     title: Optional[str] = None
     artist: Optional[str] = None
+    album: Optional[str] = None
+    year: Optional[int] = None
     duration: Optional[int] = None  # in seconds
 
     def __post_init__(self):

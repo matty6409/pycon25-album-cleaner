@@ -1,3 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "album-cleaner"
+version = "0.1.0"
+description = "Rename album files and folders based on Spotify data"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "m4tt.y", email = "m4tt.y@outlook.com"}
+]
+dependencies = [
+    "spotipy>=2.24.0",
+    "mutagen>=1.47.0",
+    "pydantic>=2.11.5",
+    "pydantic-settings>=2.9.1",
+    "python-dotenv>=0.9.9",
+    "natsort>=8.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel>=6.29.5",
+]
+
+[project.scripts]
+album-renamer = "src.presentation.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
 [tool.isort]
 profile = "black"
 line_length = 88
@@ -11,38 +44,3 @@ import_heading_application = "Application"
 import_heading_infrastructure = "Infrastructure"
 import_heading_presentation = "Presentation"
 order_by_type = false
-
-[tool.poetry]
-name = "album-cleaner"
-version = "0.1.0"
-description = "Clean and align music file names in album directories using LLMs"
-authors = ["m4tt.y <m4tt.y@outlook.com>"]
-readme = "README.md"
-packages = [{include = "src"}]
-
-[tool.poetry.dependencies]
-python = "^3.12"
-python-magic = "^0.4.27"
-opencc-python-reimplemented = "^0.1.7"
-openai = "^1.82.0"
-pydantic = "^2.11.5"
-natsort = "^8.4.0"
-langchain = "^0.3.25"
-langchain-openai = "^0.3.18"
-pyyaml = "^6.0.2"
-tqdm = "^4.67.1"
-mutagen = "^1.47.0"
-langchain-community = "^0.3.24"
-dotenv = "^0.9.9"
-spotipy = "^2.24.0"
-pydantic-settings = "^2.9.1"
-jinja2 = "^3.1.6"
-langgraph = "^0.6.7"
-
-
-[tool.poetry.group.dev.dependencies]
-ipykernel = "^6.29.5"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"

@@ -5,7 +5,14 @@ from typing import List
 from natsort import natsorted
 
 from application.repositories.abstract_file_repo import AbstractFileRepository
-from infrastructure.utils.audio_file_validator import AudioFileValidator
+
+# Audio file extensions supported
+AUDIO_EXTENSIONS = {'.mp3', '.flac', '.m4a', '.wav', '.aac', '.ogg', '.wma', '.alac'}
+
+
+def is_audio_file(filename: str) -> bool:
+    """Check if a file is an audio file based on extension."""
+    return os.path.splitext(filename.lower())[1] in AUDIO_EXTENSIONS
 
 
 class CLIFileRepository(AbstractFileRepository):
@@ -42,7 +49,7 @@ class CLIFileRepository(AbstractFileRepository):
             return []
 
         return natsorted(
-            [f for f in os.listdir(full_dir) if AudioFileValidator.is_audio_file(f)]
+            [f for f in os.listdir(full_dir) if is_audio_file(f)]
         )
 
     def copy_file(self, src: str, dst: str) -> None:
